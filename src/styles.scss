@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+.fixed-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--surface-card);
+}
+
+
+:root {
+    --p-primary-color: #ef4444 !important; /* אדום מודרני */
+    --p-primary-hover-color: #dc2626 !important;
+    --p-primary-active-color: #b91c1c !important;
+}

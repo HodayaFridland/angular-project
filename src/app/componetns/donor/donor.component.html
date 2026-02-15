@@ -1,0 +1,99 @@
+<div class="card">
+  <h2>ניהול תורמים</h2>
+
+  <div class="flex mb-4 gap-2 flex-wrap">
+    <input pInputText #nameInput placeholder="חיפוש לפי שם" class="p-inputtext-sm" />
+    <input pInputText #emailInput placeholder="חיפוש לפי אימייל" class="p-inputtext-sm" />
+    <input pInputText #giftInput placeholder="חיפוש לפי מתנה" class="p-inputtext-sm" />
+    <p-button label="חפש" icon="pi pi-search" (onClick)="getAllDonors(nameInput.value, emailInput.value, giftInput.value)"></p-button>
+    <p-button label="הוסף תורם" icon="pi pi-plus" class="p-button-info" (onClick)="openNew()"></p-button>
+  </div>
+
+  <p-table [value]="donors" dataKey="id" [paginator]="true" [rows]="10" responsiveLayout="scroll">
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 3rem"></th>
+        <th>id</th>
+        <th>שם</th>
+        <th>אימייל</th>
+        <th>מתנות</th> 
+        <th>פעולות</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-donor let-expanded="expanded">
+      <tr>
+        <td>
+          <button type="button" pButton pRipple [pRowToggler]="donor" class="p-button-text p-button-rounded p-button-plain" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+        </td>
+        <td>{{ donor.id }}</td>
+        <td (click)="getDonorById(donor)" style="cursor: pointer; color:#ef4444; font-weight: bold;">
+          {{ donor.donorName }}
+        </td>
+        <td>{{ donor.email }}</td>
+        
+        <td>
+          <div *ngIf="donor.gifts; else clickToLoad">
+            <span *ngFor="let gift of donor.gifts" 
+                  style="display: inline-block; background: #e8f5e9; color: #ef4444; padding: 2px 8px; margin: 2px; border-radius: 12px; font-size: 0.85rem; border: 1px solid #c8e6c9;">
+              {{ gift.giftName }}
+            </span>
+            <small *ngIf="donor.gifts.length === 0" style="color: gray;">אין מתנות</small>
+          </div>
+          <ng-template #clickToLoad>
+            <small style="color: #999;">לחץ על השם לטעינה</small>
+          </ng-template>
+        </td>
+
+        <td>
+          <div class="flex gap-2">
+            <p-button icon="pi pi-pencil" class="p-button-rounded p-button-success p-button-text" 
+                      (onClick)="editDonor(donor)"></p-button>
+            <p-button icon="pi pi-trash" class="p-button-rounded p-button-danger p-button-text" 
+                      (onClick)="deleteDonor(donor.id)"></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="rowexpansion" let-donor>
+      <tr>
+        <td colspan="6"> <div class="p-3">
+            <h4>רשימת תרומות עבור {{ donor.donorName }}</h4>
+            <p-table [value]="donor.gifts || []">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>שם מתנה</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-gift>
+                <tr>
+                  <td>{{ gift.giftName }}</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <p-dialog [(visible)]="donorDialog" header="פרטי תורם" [modal]="true" styleClass="p-fluid">
+    <ng-template pTemplate="content">
+      <div class="field">
+        <label>שם תורם</label>
+        <input type="text" pInputText [(ngModel)]="selectedDonor.donorName" />
+      </div>
+      <div class="field">
+        <label>אימייל</label>
+        <input type="text" pInputText [(ngModel)]="selectedDonor.email" />
+      </div>
+    </ng-template>
+    <ng-template pTemplate="footer">
+      <p-button label="שמור" icon="pi pi-check" (onClick)="saveDonor()"></p-button>
+    </ng-template>
+  </p-dialog>
+</div>
+
+
+

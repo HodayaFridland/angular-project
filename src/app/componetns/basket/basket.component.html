@@ -1,0 +1,47 @@
+<div class="luxury-basket-wrapper">
+  <div class="content-container">
+    <div class="basket-top-bar">
+      <h1 class="m-0">סל הקניות שלי</h1>
+    </div>
+
+    @if(basket.length == 0) {
+      <div class="empty-msg-card shadow-1">
+        <p>הסל שלך ריק</p>
+      </div>
+    }
+
+    <div class="custom-basket-grid">
+      @for (item of basket; track item.gift.id) {
+        <div class="basket-card-wrapper">
+          <div class="portrait-card shadow-3"> 
+            <div class="card-img">
+              <img [src]="item.gift.imageUrl" [alt]="item.gift.giftName">
+            </div>
+
+            <div class="card-info">
+              <p class="gift-text">{{ item.gift.giftName }} - כמות: {{ item.quantity }}</p>
+              
+              <div class="card-footer mt-auto">
+                <button pButton 
+                        (click)="delete(item.gift.id)" 
+                        class="p-button-danger p-button-outlined w-full">
+                  מחק 
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="confirmation-section mt-5">
+      <button pButton 
+              [disabled]="basket.length==0" 
+              (click)="confirm()" 
+              class="p-button-lg p-button-success shadow-2 px-6">
+        אישור הזמנה
+      </button>
+    </div>
+
+  </div>
+</div>

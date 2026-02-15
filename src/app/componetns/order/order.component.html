@@ -1,0 +1,92 @@
+<div class="card">
+  <h2 class="text-2xl font-bold mb-4">ניהול רכישות והגרלה</h2>
+
+  <p-tabView>
+    <p-tabPanel header="מיון מתנות">
+      <div class="flex gap-2 mb-4">
+        <p-button label="היקרות ביותר" icon="pi pi-sort-amount-down" (click)="setSort('price')"></p-button>
+        <p-button label="הנרכשות ביותר" icon="pi pi-chart-line" class="p-button-success" (click)="setSort('popular')"></p-button>
+      </div>
+
+      <p-table [value]="(giftsDisplay$ | async) || []" [rows]="5" [paginator]="true">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>שם המתנה</th>
+            <th>מחיר</th>
+            <th>פעולות</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-gift>
+          <tr>
+            <td (click)="viewOrders(gift)" style="cursor: pointer; color: #ef4444; font-weight: bold;">
+              {{ gift.giftName }}
+            </td>
+            <td>{{ gift.price }} $</td>
+            <td>
+              <p-button icon="pi pi-search-plus" label="רכישות" class="p-button-text" (click)="viewOrders(gift)"></p-button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabPanel>
+
+    <p-tabPanel header="פרטי רוכשים">
+      <p-table [value]="(purchasers$ | async) || []" [paginator]="true" [rows]="10">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>שם</th>
+            <th>אימייל</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-user>
+          <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabPanel>
+
+    <p-tabPanel header="זוכים בהגרלה">
+      <p-table [value]="(getWinners$ | async) || []">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>מתנה</th>
+            <th>זוכה</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-winner>
+          <tr>
+            <td>{{ winner.giftName }}</td>
+            <td [style.color]="winner.winner?.name ? 'green' : 'red'">
+              {{ winner.winner?.name || 'טרם הוגרל' }}
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabPanel>
+  </p-tabView>
+
+  <p-dialog [header]="'רכישות עבור: ' + selectedGiftName" [(visible)]="displayOrdersDialog" [modal]="true" [style]="{width: '50vw'}">
+    <p-table [value]="ordersForSelectedGift">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>קוד הזמנה</th>
+          <th>קוד רוכש</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-order>
+        <tr>
+          <td>{{ order.id }}</td>
+          <td>{{ order.user.name }}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr><td colspan="3" class="text-center">לא נמצאו רכישות למתנה זו.</td></tr>
+      </ng-template>
+    </p-table>
+  </p-dialog>
+</div>
+
+
+

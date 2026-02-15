@@ -1,0 +1,72 @@
+<div class="page-container p-4">
+  <div class="content-wrapper">
+    <div class="filters-bar shadow-2 mb-5">
+      <div class="inputs-group">
+         @if (auth.isAdmin()) {
+        <input pInputText placeholder="חיפוש לפי שם מתנה" [(ngModel)]="searchGiftName">
+        <input pInputText placeholder="חיפוש לפי שם תורם" [(ngModel)]="searchDonorName">
+        <p-inputNumber placeholder="מס' רוכשים מינימלי" [(ngModel)]="searchMinPurchases"></p-inputNumber>
+        <button pButton label="search" (click)="onSearchChange()" class="p-button-info"></button>
+          <button pButton label="הוספת מתנה" (click)="openAddDialog()" class="p-button-success"></button>
+      } 
+    </div>
+
+    
+    @if (!auth.isAdmin()) {
+    <div class="filters-bar shadow-2 mb-5">
+  <div class="inputs-group">
+    <input pInputText placeholder="קטגוריה" [(ngModel)]="category">
+     <p-inputNumber placeholder="מחיר עד" [(ngModel)]="maxprice" mode="currency" currency="USD" locale="he-IL"></p-inputNumber>
+    <p-inputNumber placeholder="מחיר מ-" [(ngModel)]="minprice" mode="currency" currency="USD" locale="he-IL"></p-inputNumber>
+    <button pButton label="סנן" icon="pi pi-filter" (click)="getAllGiftsByCategoryPrice(minprice,maxprice,category)" class="p-button-info"></button>
+     <button pButton label="בטל סינון" icon="pi pi-filter" (click)="getAllGiftsByCategoryPrice()" class="p-button-info"></button>
+  </div>
+  </div>}
+    </div>
+
+    <div class="gifts-grid">
+      <div class="gift-card-item" *ngFor="let gift of (gifts$ | async) || []">
+        <div class="portrait-card shadow-4">
+          <div class="card-image">
+            <img [src]="gift.imageUrl" [alt]="gift.giftName">
+            <span class="price-badge">{{ gift.price | currency }}$</span>
+          </div>
+        
+          <div class="card-info">
+            <h2 class="gift-title">{{ gift.giftName }}</h2>
+            <p class="gift-desc">{{ gift.descriptoin }}</p>
+          
+            <div class="extra-details">
+              <span><strong>Donor ID:</strong> {{ gift.donorId }}</span>
+              <span><strong>Category:</strong> {{ gift.categoryName }}</span>
+              <span><strong>Description:</strong> {{ gift.descriptoin }}</span>
+            </div>
+
+            <div class="card-actions pt-3 border-top-1">
+                @if (!auth.isAdmin()) {
+              <button  pButton label="הוספה לסל" icon="pi pi-cart-plus" (click)="addToBasket(gift.id, 1)" class="w-full"></button>
+                }
+                @if (auth.isAdmin()) {
+              <div class="admin-btns">
+                <button pButton icon="pi pi-pencil" (click)="openEditDialog(gift)" class="p-button-text p-button-warning" label="עריכה"></button>
+                <button pButton icon="pi pi-trash" (click)="delete(gift.id)" class="p-button-text p-button-danger" label="מחיקה"></button>
+              </div>}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog [header]="isEditMode ? 'Edit Gift' : 'Add Gift'" [(visible)]="displayEditDialog" [modal]="true" [style]="{ width: '450px' }">
+    <div *ngIf="selectedGift" class="flex flex-column gap-3 mt-3">
+        <input pInputText [(ngModel)]="selectedGift.giftName" placeholder="Gift Name">
+        <input pInputText [(ngModel)]="selectedGift.imageUrl" placeholder="Image URL">
+        <input pInputText [(ngModel)]="selectedGift.descriptoin" placeholder="Description">
+        <input pInputText [(ngModel)]="selectedGift.categoryName" placeholder="Category Name">
+        <p-inputNumber [(ngModel)]="selectedGift.price" placeholder="Price"></p-inputNumber>
+        <p-inputNumber [(ngModel)]="selectedGift.donorId" placeholder="Donor Id"></p-inputNumber>
+        <button pButton label="Save" (click)="saveGift()" class="mt-2"></button>
+    </div>
+</p-dialog>

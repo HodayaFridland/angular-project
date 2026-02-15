@@ -1,0 +1,17 @@
+.page-content {
+    margin-top: 90px; /* תתאים לגובה ה-toolbar */
+}
+.flex.items-center {
+    display: flex;
+    align-items: center;  /* יישור אנכי למרכז */
+    justify-content: center; /* אופציונלי: יישור אופקי */
+    height: 100%; /* מוודא שהדיב תופס את כל גובה ה-Toolbar */
+}
+
+::ng-deep {
+    .p-button.p-button-text {
+        padding: 0 0.5rem; /* מקטין פדינג שעלול לנפח את גובה הכפתור */
+        height: 32px;      /* גובה זהה לאווטאר */
+        line-height: 32px; /* יישור הטקסט בתוך הכפתור */
+    }
+}

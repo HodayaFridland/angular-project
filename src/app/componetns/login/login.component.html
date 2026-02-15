@@ -1,0 +1,56 @@
+<div class="login-screen-wrapper">
+  <div class="login-card-container">
+    <p-card styleClass="super-luxury-card shadow-8">
+      <div class="text-center mb-6">
+        <div class="login-icon-box mb-4">
+          <i class="pi pi-user-plus text-5xl"></i>
+        </div>
+        <h1 class="text-4xl font-black m-0 text-900">כניסת משתמש</h1>
+        <p class="text-xl text-500 mt-3">הזן פרטים כדי להתחבר למערכת</p>
+      </div>
+
+      <form (ngSubmit)="login()" #loginForm="ngForm" class="p-fluid">
+
+        <div class="field mb-5">
+          <label for="email" class="text-xl font-bold mb-3 block text-700">כתובת אימייל</label>
+          <span class="p-input-icon-left">
+            <i class="pi pi-envelope text-xl"></i>
+            <input
+              pInputText
+              id="email"
+              name="email"
+              type="email"
+              [(ngModel)]="email"
+              required
+              placeholder="name@example.com"
+              class="p-inputtext-lg border-round-2xl p-4"
+            />
+          </span>
+        </div>
+
+        <div class="field mb-6">
+          <label for="password" class="text-xl font-bold mb-3 block text-700">סיסמה סודית</label>
+          <p-password
+            id="password"
+            name="password"
+            [(ngModel)]="password"
+            [toggleMask]="true"
+            [feedback]="false"
+            required
+            placeholder="הזן את סיסמתך"
+            styleClass="w-full"
+            inputStyleClass="p-inputtext-lg border-round-2xl p-4 w-full"
+          ></p-password>
+        </div>
+
+        <p-button
+          label="התחבר עכשיו"
+          type="submit"
+          icon="pi pi-bolt"
+          styleClass="p-button-lg p-button-rounded shadow-4 p-4 text-2xl font-bold"
+          [disabled]="loginForm.invalid"
+        ></p-button>
+      </form>
+    </p-card>
+  </div>
+</div>

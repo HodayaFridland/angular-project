@@ -32,8 +32,10 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
-            ],
+  "node_modules/primeicons/primeicons.css",
+  "src/styles.scss"
+]
+,
             "scripts": []
           },
           "configurations": {
@@ -98,5 +100,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "58b7850b-ac7a-4868-b8ba-1aa6b000fda6"
   }
 }

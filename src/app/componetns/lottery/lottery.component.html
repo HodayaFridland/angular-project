@@ -1,0 +1,34 @@
+<div class="p-6">
+  <div class="grid mb-6">
+    <div class="col-12 md:col-4">
+      <p-card header="סך הכנסות למכירה">
+        <div class="text-4xl font-semibold text-green-600">
+          {{ (sum$ | async) | currency:'USD':'symbol':'1.0-0' }}
+        </div>
+      </p-card>
+    </div>
+  </div>
+
+  <p-fieldset legend="הגרלות לביצוע" styleClass="mb-6">
+    <p-table [value]="(gifts$ | async) || []" [rows]="5" [paginator]="true">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>מתנה</th>
+          <th>מחיר</th>
+          <th>פעולה</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-gift>
+        <tr>
+          <td>{{ gift.giftName }}</td>
+          <td>{{ gift.price | currency:'ILS' }}</td>
+          <td>
+            <p-button label="בצע הגרלה" (onClick)="lottery(gift.id)"></p-button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-fieldset>
+
+ 
+</div>

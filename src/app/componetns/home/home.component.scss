@@ -1,0 +1,24 @@
+.no-decoration {
+    text-decoration: none;
+}
+.full-toolbar {
+    width: 100vw;
+    border-radius: 0 !important;
+}
+.d{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 2rem;
+    padding-top: 0%;
+
+}
+img {
+    width: 70%;
+    height: auto;
+    margin-top: 0px;
+    padding-top: 0%;
+    justify-self: center;
+    border-radius: 20px;
+}
